@@ -3,15 +3,18 @@ An overiew of the ArchLord protocol.
 First we will discuss the packet header in a generalized high level.
 The packet header has this structure
 
+
+```
 struct
 {
-	UInt8	GuardByte;
-	UInt16 	PacketSize;
-	UInt16	PacketType;
-	UInt32 	SessionID;
-	UInt32	Timestamp;
-	UInt8	PacketFlags[FlagLength];
+    UInt8	GuardByte;
+    UInt16 	PacketSize;
+    UInt16	PacketType;
+    UInt32 	SessionID;
+    UInt32	Timestamp;
+    UInt8	PacketFlags[FlagLength];
 }
+```
 
 The GuardByte will always be D6, this is the international designation for this byte.
 
@@ -29,11 +32,13 @@ Now for a little bit of extra informtion related to the packet fields.
 
 Packets have non-structure predefined field information that contains both a type and a size. An example of this is as follows,
 
+```
 typeMap[Alef::AGPMSTARTUPENCRYPTION_PACKET_TYPE] = buildTypeVec({ Alef::INT8, Alef::MEMORY_BLOCK });
 sizeMap[Alef::AGPMSTARTUPENCRYPTION_PACKET_TYPE] = buildSizeVec({ 1, 1 });
-
+```
 Potential Types can be one of the following, 
 
+```
 enum AlefType
 {
 	CHAR, // 0
@@ -54,6 +59,7 @@ enum AlefType
 	WCHAR, // 0xf (15)
 	MAX, // 0x10 (16)
 };
+```
 
 The sizes define how many of the types are contained within the singular field. 
 
